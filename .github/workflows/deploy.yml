@@ -32,6 +32,9 @@ jobs:
       - name: Run ESLint
         run: pnpm exec eslint .
 
+      - name: Run Stylelint
+        run: pnpm lint:css
+
       - name: Check Prettier
         run: pnpm exec prettier --check .
 
