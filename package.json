@@ -11,6 +11,7 @@
     "lint:css": "stylelint \"app/**/*.css\"",
     "lint:css:fix": "stylelint \"app/**/*.css\" --fix",
     "lint:all": "pnpm lint && pnpm lint:css",
+    "test": "node --test rules/*.test.mjs",
     "format": "prettier --check .",
     "prepare": "husky"
   },
