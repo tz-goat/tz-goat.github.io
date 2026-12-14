@@ -13,7 +13,11 @@ import customNoDirectDarkSelector from "./plugins/no-direct-dark-selector.mjs";
 const stylelintConfig = {
   extends: ["stylelint-config-standard"],
   ignoreFiles: [".next/**", "out/**", "build/**", "dist/**", "node_modules/**"],
-  plugins: [customNoRawColor, customNoPrefersColorSchemeDark, customNoDirectDarkSelector],
+  plugins: [
+    customNoRawColor,
+    customNoPrefersColorSchemeDark,
+    customNoDirectDarkSelector,
+  ],
   rules: {
     // 放行 Tailwind v4 扩展 at-rule；保留规则本身，避免出现未知 at-rule 静默通过。
     "at-rule-no-unknown": [
