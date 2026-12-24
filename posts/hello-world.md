@@ -5,6 +5,7 @@ description: "这是我的第一篇博客文章，记录下这个起点。"
 tags:
   - "hello"
   - "test"
+hidden: true
 ---
 
 # 你好，世界
