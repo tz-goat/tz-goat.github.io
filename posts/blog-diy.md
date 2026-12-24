@@ -154,3 +154,15 @@ remark()
 - 现有的 Markdown 渲染方式没推翻，整体改动还比较克制
 
 这次改动虽然不算大，但对阅读体验的提升非常直接，也让我更清楚地理解了 Markdown、HTML、代码高亮和 CSS 样式之间的分工关系。
+
+## 1214 Lint harness（Stylelint + ESLint 本地规则）
+
+- **动机**：把主题架构写进可执行检查，少依赖 Agent 记忆和长篇 rules。
+- **Stylelint（扫 `app/**/*.css`，主战场 `globals.css`）**
+  - 仅 `:root` / `html[data-theme="dark"]` 可定义字面量, 普通选择器里禁止 #fff、rgb()/hsl() 等写死颜色，逼人用 CSS 变量
+  - 禁止 @media (prefers-color-scheme: dark)，避免和 data-theme 双轨暗色
+  - 禁止用 `.dark` 选择器做暗色覆盖（暗色挪到 `html[data-theme="dark"]`）, 这是为了保证 TSX 里的 Tailwind 用 dark 前缀不会被覆盖。
+- **ESLint**：`className` utility/长度上限（warn，偏可读性；对抽常量的写法几乎不管，这个交给 Agent 决定看什么时候拆最合适），不写死 error 因为上下文对 Agent 理解很重要
+- **触发面**：提交前 改动的 TSX 走 ESLint，改动的 CSS 走 Stylelint + Prettier；全量仍在 CI 兜底。
+
+把主题架构写进可执行检查，可以减少依赖 Agent 记忆和长篇 rules。这类约定落在 可执行检查 里更稳。每次 Agent commit 时跑 lint检查就能发现，保证项目代码健壮性
