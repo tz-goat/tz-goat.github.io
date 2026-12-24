@@ -5,6 +5,7 @@ description: "这是我的第2篇博客文章。"
 tags:
   - "tools"
   - "windows"
+hidden: true
 ---
 
 ## 什么是Quicker
