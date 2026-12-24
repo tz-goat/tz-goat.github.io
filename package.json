@@ -20,7 +20,11 @@
       "eslint --fix",
       "prettier --write"
     ],
-    "*.{json,md,css,yml,yaml}": [
+    "*.css": [
+      "stylelint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": [
       "prettier --write"
     ]
   },
